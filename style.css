@@ -1,321 +1,70 @@
-* {
-    box-sizing: border-box;
+:root {
+  --ink: #1c1c1a;
+  --muted: #73736d;
+  --line: #deded7;
+  --paper: #f7f7f3;
+  --accent: #b58b5a;
+  --max: 1180px;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+a { color: inherit; }
 
-body {
-    margin: 0;
-    font-family: Helvetica, Arial, sans-serif;
-    background: #f4f4f4;
-    color: #333;
-    line-height: 1.6;
-}
+.site-header { min-height: 92vh; padding: 0 5vw 8vw; display: flex; flex-direction: column; background: linear-gradient(90deg, rgba(247,247,243,.96) 0%, rgba(247,247,243,.84) 42%, rgba(247,247,243,.28) 100%), url('images/matteo-fania.jpg') center/cover; }
+.nav-wrap { width: min(100%, var(--max)); margin: 0 auto; padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(28,28,26,.18); }
+.brand { font-family: Georgia, serif; font-size: 1.45rem; text-decoration: none; letter-spacing: -.03em; }
+nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+nav a, .text-link, .social-links a { text-decoration: none; }
+nav a:hover, nav a:focus-visible, .text-link:hover, .social-links a:hover { color: var(--accent); }
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
+.hero { width: min(100%, var(--max)); margin: auto; padding: 10vh 0 4vh; }
+.eyebrow, .section-label { color: var(--accent); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.hero h1 { max-width: 680px; margin: 22px 0 18px; font-family: Georgia, serif; font-size: clamp(3rem, 7vw, 6.7rem); line-height: .98; letter-spacing: -.055em; font-weight: 400; }
+.hero-text { max-width: 510px; color: #4d4d47; font-size: 1.08rem; }
+.button { display: inline-block; margin-top: 24px; padding: 13px 22px; border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; transition: .2s ease; }
+.button:hover, .button:focus-visible { background: var(--accent); border-color: var(--accent); }
 
-header {
-    min-height: 76vh;
-    position: relative;
-    background: url('images/matteo-fania.jpg') no-repeat center center;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-}
+main { width: min(100% - 10vw, var(--max)); margin: 0 auto; }
+.section { display: grid; grid-template-columns: 180px 1fr; gap: 7vw; padding: 120px 0; border-bottom: 1px solid var(--line); }
+h2 { max-width: 700px; margin: 0 0 24px; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.03; letter-spacing: -.045em; }
+p { max-width: 650px; color: var(--muted); }
+.intro p + p { margin-top: 18px; }
 
-.header-container {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    padding: 20px 5vw;
-    position: relative;
-    z-index: 2;
-    background: rgba(255, 255, 255, 0.72);
-}
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.service-card { min-height: 260px; padding: 28px; background: var(--paper); }
+.service-card span { color: var(--accent); font-size: .75rem; }
+.service-card h3 { margin: 42px 0 10px; font-family: Georgia, serif; font-size: 1.55rem; font-weight: 400; }
+.service-card p { font-size: .93rem; }
+.featured-content, .contact-content { max-width: 780px; }
+.featured-content { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
+.text-link { white-space: nowrap; border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: .86rem; }
+.text-link span { color: var(--accent); margin-left: 8px; }
+.contact { border-bottom: 0; padding-bottom: 150px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+footer { padding: 24px 5vw; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+footer p { margin: 0 auto; width: min(100%, var(--max)); }
 
-header h1 {
-    margin: 0;
-    color: #111;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    line-height: 1.1;
-}
-
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-nav a,
-.section-titles a {
-    display: inline-block;
-    color: #111;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-nav a {
-    padding: 10px 14px;
-    font-size: 1rem;
-}
-
-nav a:hover,
-nav a:focus-visible,
-.section-titles a:hover,
-.section-titles a:focus-visible {
-    background: rgba(0, 0, 0, 0.1);
-    text-decoration: underline;
-}
-
-.text-overlay {
-    margin-top: auto;
-    padding: 0 5vw 40px;
-    color: #fff;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    text-align: left;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-}
-
-.text-overlay p {
-    margin: 4px 0;
-    font-weight: 700;
-}
-
-main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 56px 5vw;
-    text-align: center;
-}
-
-section {
-    margin-bottom: 56px;
-}
-
-section p {
-    max-width: 850px;
-    margin: 0 auto 18px;
-    text-align: left;
-}
-
-h2 {
-    margin: 0 0 20px;
-    color: #333;
-    font-size: clamp(1.6rem, 3vw, 2rem);
-}
-
-footer {
-    background: #333;
-    color: #fff;
-    text-align: center;
-    padding: 16px;
-}
-
-footer p {
-    margin: 0;
-}
-
-.video-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-    justify-items: center;
-}
-
-.video-container iframe {
-    width: 100%;
-    max-width: 560px;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    border: 0;
-}
-
-.section-titles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px 0;
-    margin-bottom: 28px;
-    border-bottom: 1px solid #ddd;
-}
-
-.section-titles a {
-    padding: 8px 14px;
-    font-size: 1.05rem;
-}
-
-.contact-icons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-top: 24px;
-}
-
-.contact-icons a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.contact-icons img {
-    width: auto;
-    max-width: 100%;
-    height: 52px;
-    object-fit: contain;
-    transition: transform 0.25s ease;
-}
-
-.contact-icons img:hover,
-.contact-icons img:focus-visible {
-    transform: scale(1.08);
-}
-
-.gmail-icon {
-    height: 46px !important;
-}
-
-.youtube-icon {
-    height: 68px !important;
-}
-
-.theorikon-icon {
-    height: 58px !important;
-}
-
-.linkedin-icon {
-    height: 50px !important;
-}
-
-body.music-media header {
-    min-height: auto;
-    background: none;
-}
-
-body.music-media main {
-    padding-top: 24px;
-}
-
-body.music-media .header-container {
-    background: transparent;
-}
-
-@media (max-width: 768px) {
-    header {
-        min-height: 64vh;
-    }
-
-    .header-container {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 18px 20px;
-    }
-
-    header h1 {
-        text-align: center;
-    }
-
-    nav ul {
-        justify-content: center;
-        gap: 4px;
-    }
-
-    nav a {
-        padding: 8px 10px;
-        font-size: 0.95rem;
-    }
-
-    .text-overlay {
-        padding: 0 20px 28px;
-        text-align: center;
-    }
-
-    main {
-        padding: 40px 20px;
-    }
-
-    section {
-        margin-bottom: 42px;
-    }
-
-    section p {
-        text-align: left;
-    }
-
-    .video-container {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
+@media (max-width: 800px) {
+  .site-header { min-height: auto; background: linear-gradient(180deg, rgba(247,247,243,.95), rgba(247,247,243,.72)), url('images/matteo-fania.jpg') center/cover; }
+  .nav-wrap { align-items: flex-start; flex-direction: column; }
+  nav { gap: 12px 18px; }
+  .hero { padding: 14vh 0 18vh; }
+  .section { grid-template-columns: 1fr; gap: 28px; padding: 76px 0; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: auto; }
+  .featured-content { display: block; }
+  .text-link { display: inline-block; margin-top: 18px; }
+  .contact { padding-bottom: 90px; }
 }
 
 @media (max-width: 480px) {
-    header {
-        min-height: 58vh;
-        background-position: center top;
-    }
-
-    .header-container {
-        padding: 14px 12px;
-    }
-
-    nav ul {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-    }
-
-    nav li,
-    nav a {
-        width: 100%;
-        text-align: center;
-    }
-
-    nav a {
-        padding: 8px 6px;
-    }
-
-    main {
-        padding: 32px 16px;
-    }
-
-    h2 {
-        font-size: 1.5rem;
-    }
-
-    .section-titles {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 6px;
-    }
-
-    .section-titles a {
-        text-align: center;
-    }
-
-    .contact-icons {
-        gap: 14px;
-    }
-
-    .contact-icons img {
-        height: 42px;
-    }
-
-    .youtube-icon {
-        height: 52px !important;
-    }
+  .site-header { padding: 0 20px 20px; }
+  main { width: min(100% - 40px, var(--max)); }
+  .hero h1 { font-size: clamp(2.8rem, 14vw, 4rem); }
+  .hero-text { font-size: 1rem; }
+  .section { padding: 60px 0; }
+  h2 { font-size: 2.5rem; }
+  .social-links { gap: 14px; }
 }
