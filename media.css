@@ -1,0 +1,270 @@
+:root {
+    --media-bg: #11110f;
+    --media-panel: #1b1a17;
+    --media-text: #f4efe7;
+    --media-muted: #aaa39a;
+    --media-line: rgba(244, 239, 231, 0.16);
+    --media-accent: #c99b63;
+}
+
+.media-page {
+    background: var(--media-bg);
+    color: var(--media-text);
+    min-height: 100vh;
+}
+
+.media-page .site-header {
+    border-bottom: 1px solid var(--media-line);
+    background: rgba(17, 17, 15, 0.94);
+}
+
+.media-page .header-container,
+.media-page main,
+.media-page .site-footer {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.media-page .header-container {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.media-page .brand {
+    color: var(--media-text);
+    text-decoration: none;
+    font-size: 1.15rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.media-page nav {
+    display: flex;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.media-page nav a,
+.media-page .media-nav a,
+.media-page .text-link,
+.media-page .site-footer a {
+    color: var(--media-muted);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.media-page nav a:hover,
+.media-page nav a.active,
+.media-page .media-nav a:hover,
+.media-page .text-link:hover,
+.media-page .site-footer a:hover {
+    color: var(--media-accent);
+}
+
+.media-hero {
+    padding: clamp(90px, 14vw, 170px) 0 100px;
+    border-bottom: 1px solid var(--media-line);
+}
+
+.eyebrow {
+    color: var(--media-accent);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+}
+
+.media-hero h1,
+.media-section h2 {
+    font-weight: 400;
+    letter-spacing: -.04em;
+    line-height: .95;
+    margin: 0;
+}
+
+.media-hero h1 {
+    font-size: clamp(3.4rem, 9vw, 8rem);
+    max-width: 850px;
+}
+
+.hero-intro {
+    color: var(--media-muted);
+    font-size: 1.15rem;
+    margin: 28px 0 44px;
+}
+
+.media-nav {
+    display: flex;
+    gap: 28px;
+    font-size: .9rem;
+}
+
+.media-nav a::after {
+    content: ' ↓';
+    color: var(--media-accent);
+}
+
+.media-section {
+    padding: 110px 0;
+    border-bottom: 1px solid var(--media-line);
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+    margin: 0;
+}
+
+.media-section h2 {
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+}
+
+.audio-layout {
+    display: grid;
+    grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.audio-copy p {
+    color: var(--media-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 0;
+}
+
+.text-link {
+    display: inline-block;
+    border-bottom: 1px solid var(--media-accent);
+    padding-bottom: 7px;
+    font-size: .9rem;
+}
+
+.soundcloud-frame {
+    background: var(--media-panel);
+    padding: 12px;
+    border: 1px solid var(--media-line);
+}
+
+.soundcloud-frame iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+.legacy-audio {
+    margin-top: 28px;
+    opacity: .7;
+}
+
+.legacy-audio audio {
+    width: min(100%, 520px);
+}
+
+.video-grid,
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.video-card,
+.photo-grid figure {
+    margin: 0;
+    background: var(--media-panel);
+    border: 1px solid var(--media-line);
+    overflow: hidden;
+}
+
+.video-frame {
+    aspect-ratio: 16 / 9;
+}
+
+.video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.photo-grid figure {
+    aspect-ratio: 4 / 3;
+}
+
+.photo-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-footer {
+    padding: 34px 0 50px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--media-muted);
+    font-size: .82rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .media-page .header-container,
+    .media-page main,
+    .media-page .site-footer {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .media-page .header-container {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px 0;
+    }
+
+    .media-page nav {
+        gap: 14px 20px;
+        font-size: .85rem;
+    }
+
+    .media-hero {
+        padding: 80px 0 70px;
+    }
+
+    .media-section {
+        padding: 76px 0;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 28px;
+    }
+
+    .section-heading .eyebrow {
+        margin-bottom: 14px;
+    }
+
+    .audio-layout,
+    .video-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soundcloud-frame iframe {
+        height: 390px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+    }
+}
