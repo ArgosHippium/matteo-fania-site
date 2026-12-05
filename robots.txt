@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://argoshippium.github.io/matteo-fania-site/sitemap.xml
